@@ -5,10 +5,10 @@ import numpy as np
 
 # test inputs
 test_inputs = [
-    (70, 30),   # HR = 70 bpm (the intersection of ), HRV = 30 ms
-    (90, 60),   # medium HR and HRV
+    (70, 30),   # HR = 70 bpm, HRV = 30 ms
+    (60, 50),   # medium HR and HRV
     (25, 90),   # low HR, high HRV
-    (150, 25),  # high HR, low HRV
+    (95, 10),   # high HR, low HRV
 ]
 
 def update_alpha_with_delta(current_alpha: float, deltaalpha: float) -> float:
@@ -26,5 +26,6 @@ for hr, hrv in test_inputs:
     print(f"HR={hr}, HRV={hrv} → Δalpha = {output:.3f}")
 
 # calculate the current alpha
-alpha = update_alpha_with_delta(0.5, output)
+# in the begnning control is fully under human-alpha is 1.
+alpha = update_alpha_with_delta(1, output)
 print(f"New Alpha: {alpha:.3f}")

@@ -4,39 +4,69 @@ from skfuzzy import control as ctrl
 import matplotlib.pyplot as plt
 
 
-HR  = ctrl.Antecedent(np.arange(0, 181, 1), 'heart rate') # 0-180 bpm
-HRV = ctrl.Antecedent(np.arange(20, 101, 1), 'heart rate variability') # 20-100 ms (RMSSD)
-dalpha = ctrl.Consequent(np.arange(-0.4, 0.41, 0.01), 'DeltaAlpha')
+# HR  = ctrl.Antecedent(np.arange(0, 181, 1), 'heart rate') # 0-180 bpm
+# HRV = ctrl.Antecedent(np.arange(20, 101, 1), 'heart rate variability') # 20-100 ms (RMSSD)
+# dalpha = ctrl.Consequent(np.arange(-0.4, 0.41, 0.01), 'DeltaAlpha')
+
+
+HR  = ctrl.Antecedent(np.arange(0, 121, 1), 'heart rate') # 0-120 bpm
+HRV = ctrl.Antecedent(np.arange(0, 101, 1), 'heart rate variability') # 0-100 ms (RMSSD)
+dalpha = ctrl.Consequent(np.arange(-0.15, 0.151, 0.001), 'DeltaAlpha')
+
 
 # alpha is between [0,1].
-# change of alpha is between [-0.4, 0.4]. 
+# change of alpha is between [-0.15, 0.15]. 
 # i can increase or decrease alpha according to fatigue level.
 # if HR is high & HRV is low, then there is fatigue.
 # alpha is in front of the human control command.
 
 
 # MFs (trapezoid)
+# HR_MF = {
+#     "NB": [0,   0,   35,  45],
+#     "NM": [35,  45,  65,  75],
+#     "Z" : [65,  75, 95, 105],
+#     "PM": [95, 105, 125, 135],
+#     "PB": [125, 135, 180, 180],
+# }
+# HRV_MF = {
+#     "NB": [20,  20,  35,  40],
+#     "NM": [35,  40,  50,  55],
+#     "Z" : [50,  55,  65,  70],
+#     "PM": [65,  70,  80,  85],
+#     "PB": [80,  85, 100, 100],
+# }
+# DA_MF = {
+#     "NB": [-0.4, -0.4, -0.25, -0.2],
+#     "NM": [-0.25, -0.2, -0.1,  -0.05],
+#     "Z" : [-0.1,  -0.05,  0.05,   0.1],
+#     "PM": [ 0.05,   0.1,  0.2,  0.25],
+#     "PB": [ 0.2,  0.25,  0.4,   0.41],
+# }
+
+
 HR_MF = {
-    "NB": [0,   0,   35,  45],
-    "NM": [35,  45,  65,  75],
-    "Z" : [65,  75, 95, 105],
-    "PM": [95, 105, 125, 135],
-    "PB": [125, 135, 180, 180],
+    "NB": [0,   0,   35,  40],
+    "NM": [35,  40,  50,  55],
+    "Z" : [50,  55, 65, 70],
+    "PM": [65, 70, 80, 85],
+    "PB": [80, 85, 120, 120],
 }
 HRV_MF = {
-    "NB": [20,  20,  35,  40],
-    "NM": [35,  40,  50,  55],
-    "Z" : [50,  55,  65,  70],
-    "PM": [65,  70,  80,  85],
-    "PB": [80,  85, 100, 100],
+    "NB": [0,  0,  15,  20],
+    "NM": [15,  20,  30,  35],
+    "Z" : [30,  35,  55,  60],
+    "PM": [55,  60,  70,  75],
+    "PB": [70,  75, 100, 100],
 }
 DA_MF = {
-    "NB": [-0.4, -0.4, -0.25, -0.2],
-    "NM": [-0.25, -0.2, -0.1,  -0.05],
-    "Z" : [-0.1,  -0.05,  0.05,   0.1],
-    "PM": [ 0.05,   0.1,  0.2,  0.25],
-    "PB": [ 0.2,  0.25,  0.4,   0.41],
+    "NB": [-0.15, -0.15, -0.1, -0.08],
+    "NM": [-0.1, -0.08, -0.04,  -0.02],
+    "Z" : [-0.04,  -0.02,  0.02,   0.04],
+    "PM": [ 0.02,  0.04,  0.08,  0.1],
+    "PB": [ 0.08,  0.1,  0.15,   0.151],
 }
+
 
 HR['NB'] = fuzz.trapmf(HR.universe,  HR_MF['NB'])
 HR['NM'] = fuzz.trapmf(HR.universe,  HR_MF['NM'])
@@ -137,8 +167,8 @@ def plot_mfs(universe, mf_dict, title, xlabel):
     plt.show()
 
 if __name__ == "__main__":
-    plot_mfs(HR.universe,  HR_MF,  "HR Membership Functions (0–180 bpm)", "HR [bpm]")
-    plot_mfs(HRV.universe, HRV_MF, "HRV Membership Functions (20–100 ms)", "HRV [ms]")
-    plot_mfs(dalpha.universe,  DA_MF,  "DeltaAlpha Membership Functions (-0.4 to 0.4)", "Δalpha")
+    plot_mfs(HR.universe,  HR_MF,  "HR Membership Functions (0–120 bpm)", "HR [bpm]")
+    plot_mfs(HRV.universe, HRV_MF, "HRV Membership Functions (0–100 ms)", "HRV [ms]")
+    plot_mfs(dalpha.universe,  DA_MF,  "DeltaAlpha Membership Functions (-0.15 to 0.15)", "Δalpha")
 
 
