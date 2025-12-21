@@ -3,6 +3,15 @@ import skfuzzy as fuzz
 from skfuzzy import control as ctrl
 import matplotlib.pyplot as plt
 
+plt.rcParams.update({
+    "font.size": 18,       # genel font boyutu
+    "axes.titlesize": 20,  # başlık
+    "axes.labelsize": 16,  # x,y axis label
+    "xtick.labelsize": 16, # x tick
+    "ytick.labelsize": 16, # y tick
+    "legend.fontsize": 16  # legend
+})
+
 
 # HR  = ctrl.Antecedent(np.arange(0, 181, 1), 'heart rate') # 0-180 bpm
 # HRV = ctrl.Antecedent(np.arange(20, 101, 1), 'heart rate variability') # 20-100 ms (RMSSD)
